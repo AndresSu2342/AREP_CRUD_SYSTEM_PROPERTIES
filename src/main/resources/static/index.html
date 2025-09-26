@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Gestión de Propiedades</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<h1>Sistema de Gestión de Propiedades</h1>
+
+<div id="property-form-container">
+    <h2>Añadir/Editar Propiedad</h2>
+    <form id="property-form">
+        <input type="hidden" id="property-id">
+        <input type="text" id="address" placeholder="Dirección" required>
+        <input type="number" id="price" placeholder="Precio" required>
+        <input type="number" id="size" placeholder="Tamaño (m²)" required>
+        <textarea id="description" placeholder="Descripción"></textarea>
+        <button type="submit">Guardar Propiedad</button>
+    </form>
+</div>
+
+<hr>
+
+<h2>Listado de Propiedades</h2>
+<div id="properties-list"></div>
+
+<script src="script.js"></script>
+</body>
+</html>

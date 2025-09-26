@@ -1,0 +1,19 @@
+body {
+    font-family: sans-serif;
+}
+
+#property-form input, #property-form textarea, #property-form button {
+    display: block;
+    margin-bottom: 10px;
+    width: 300px;
+}
+
+.property-item {
+    border: 1px solid #ccc;
+    padding: 10px;
+    margin-bottom: 10px;
+}
+
+.property-item button {
+    margin-right: 5px;
+}
