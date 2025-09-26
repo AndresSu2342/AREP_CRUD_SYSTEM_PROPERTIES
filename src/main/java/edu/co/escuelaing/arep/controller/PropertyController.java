@@ -1,4 +1,3 @@
-// src/main/java/com/example/property/PropertyController.java
 package edu.co.escuelaing.arep.controller;
 
 import edu.co.escuelaing.arep.repository.PropertyRepository;
@@ -12,32 +11,28 @@ import java.util.Optional;
 
 @RestController
 @RequestMapping("/api/properties")
-@CrossOrigin(origins = "*") // Permite peticiones desde cualquier origen
+@CrossOrigin(origins = "*")
 public class PropertyController {
 
     @Autowired
     private PropertyRepository propertyRepository;
 
-    // Crear una nueva propiedad
     @PostMapping
     public Property createProperty(@RequestBody Property property) {
         return propertyRepository.save(property);
     }
 
-    // Obtener todas las propiedades
     @GetMapping
     public List<Property> getAllProperties() {
         return propertyRepository.findAll();
     }
 
-    // Obtener una propiedad por ID
     @GetMapping("/{id}")
     public ResponseEntity<Property> getPropertyById(@PathVariable Long id) {
         Optional<Property> property = propertyRepository.findById(id);
         return property.map(ResponseEntity::ok).orElseGet(() -> ResponseEntity.notFound().build());
     }
 
-    // Actualizar una propiedad existente
     @PutMapping("/{id}")
     public ResponseEntity<Property> updateProperty(@PathVariable Long id, @RequestBody Property propertyDetails) {
         Optional<Property> property = propertyRepository.findById(id);
@@ -53,7 +48,6 @@ public class PropertyController {
         }
     }
 
-    // Eliminar una propiedad
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteProperty(@PathVariable Long id) {
         if (propertyRepository.existsById(id)) {

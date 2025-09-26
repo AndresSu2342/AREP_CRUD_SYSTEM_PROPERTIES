@@ -1,5 +1,5 @@
 document.addEventListener('DOMContentLoaded', () => {
-    const apiUrl = 'http://<tu-ip-de-ec2>:8080/api/properties';
+    const apiUrl = 'http://localhost:8080/api/properties';
     const propertyForm = document.getElementById('property-form');
     const propertiesList = document.getElementById('properties-list');
     const propertyId = document.getElementById('property-id');
